@@ -3,7 +3,7 @@ from flet import (
   Card,
   Container,
   Column,
-  ElevatedButton,
+  Divider,
   GestureDetector,
   Margin,
   Text,
@@ -19,8 +19,10 @@ from flet import (
 from flet import Page
 from components.btn_menu import btn_menu
 from components.stat_card import stat_card
-  
-def home_screen(page):
+from client_data import clients as demo_clients
+from database.services.client_service import ClientService
+def home_screen(page, db=None):
+  clients = ClientService(db).list_client() if db else demo_clients
   stats = Row(
     spacing=20,
     wrap=True,
@@ -68,8 +70,7 @@ def home_screen(page):
     ],
 )
   
-  def on_selected(e):
-    pass
+
   
   btns_menu = Column(
     spacing=12,
@@ -111,6 +112,28 @@ def home_screen(page):
     ],
   )
   
+  client_list = []
+  for client in clients:
+    client_list.append(
+      Column(
+        controls=[
+          Row(
+            alignment=MainAxisAlignment.SPACE_BETWEEN,
+            controls=[
+              Text(client.name, size=18,margin=10),
+              Text(client.phone, size=18),
+              Text(client.adress, size=18),
+              Text(client.created_at.strftime("%d/%m/%Y"), margin=Margin(right=10),size=18),
+              
+            ]
+          ),
+          Divider(height=1, color=Colors.BLACK_12),
+        ]
+      )
+    )
+    
+    
+     
   return Container(
     expand=True,
     bgcolor= Colors.WHITE,
@@ -146,6 +169,21 @@ def home_screen(page):
          stats,
         #  actions rapide
         btns_menu,
+        Column(
+          margin= Margin(top=25),
+          controls=[
+            Text("Derniers clients", size=24, weight=FontWeight.BOLD),
+            Container(
+              border=Border.all(.5),
+              border_radius=10,
+              content=Column(
+                controls=[
+                  *client_list,
+                ]
+              ),
+            )
+          ]
+        )
       ]
     )
     )

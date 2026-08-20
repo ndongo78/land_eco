@@ -14,7 +14,7 @@ def btn_menu(
         height=56,
         padding=12,
         bgcolor=Colors.WHITE,
-        border=Border.all(0.5, Colors.BLACK26),
+        border=Border.all(0.5, Colors.BLACK_26),
         border_radius=10,
         on_click=on_tap,
         content=Row(
