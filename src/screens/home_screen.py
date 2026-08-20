@@ -1,6 +1,11 @@
 from flet import (
+  Border,
+  Card,
   Container,
   Column,
+  ElevatedButton,
+  GestureDetector,
+  Margin,
   Text,
   Colors,
   Row,
@@ -12,12 +17,14 @@ from flet import (
   CrossAxisAlignment,
   )
 from flet import Page
+from components.btn_menu import btn_menu
 from components.stat_card import stat_card
   
 def home_screen(page):
   stats = Row(
-    spacing=16,
+    spacing=20,
     wrap=True,
+    margin=Margin(top=20),
     controls=[
         stat_card(
             title="Clients",
@@ -60,6 +67,50 @@ def home_screen(page):
         ),
     ],
 )
+  
+  def on_selected(e):
+    pass
+  
+  btns_menu = Column(
+    spacing=12,
+    controls=[
+      Text(
+        "Actions rapides",
+        size=24,
+        color=Colors.BLACK,
+        weight=FontWeight.BOLD,
+      ),
+      Row(
+        controls=[
+          btn_menu(
+            on_tap=lambda e: page.go("/clients"),
+            title="Ajouter un client",
+            icon=Icons.PEOPLE,
+            icon_color=Colors.BLUE,
+          ),
+          btn_menu(
+            on_tap=lambda e: page.go("/devis"),
+            title="Créer un devis",
+            icon=Icons.DESCRIPTION_OUTLINED,
+            icon_color=Colors.GREEN,
+          ),
+          btn_menu(
+            on_tap=lambda e: page.go("/projets"),
+            title="Nouvelle intervention",
+            icon=Icons.WORK_OUTLINE,
+            icon_color=Colors.ORANGE,
+          ),
+          btn_menu(
+            on_tap=lambda e: page.go("/projets"),
+            title="Nouvelle facture",
+            icon=Icons.WORK_OUTLINE,
+            icon_color=Colors.ORANGE,
+          ),
+        ]
+      )
+    ],
+  )
+  
   return Container(
     expand=True,
     bgcolor= Colors.WHITE,
@@ -93,6 +144,8 @@ def home_screen(page):
            ],
          ),
          stats,
+        #  actions rapide
+        btns_menu,
       ]
     )
     )

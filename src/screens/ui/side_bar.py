@@ -18,8 +18,8 @@ def side_bar(page: ft.Page):
             "/settings",
         ]
 
-        page.push_route(routes[index])
         await page.close_drawer()
+        await page.push_route(routes[index])
 
     return ft.NavigationDrawer(
         width=290,

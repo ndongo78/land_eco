@@ -24,6 +24,7 @@ def stat_card(
         padding=20,
         bgcolor=bgcolor,
         border_radius=16,
+        
 
         content=Column(
             spacing=10,
