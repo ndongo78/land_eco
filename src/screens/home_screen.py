@@ -1,0 +1,99 @@
+from flet import (
+  Container,
+  Column,
+  Text,
+  Colors,
+  Row,
+  SafeArea,
+  FontWeight,
+  Icon,
+  Icons,
+  MainAxisAlignment,
+  CrossAxisAlignment,
+  )
+from flet import Page
+from components.stat_card import stat_card
+  
+def home_screen(page):
+  stats = Row(
+    spacing=16,
+    wrap=True,
+    controls=[
+        stat_card(
+            title="Clients",
+            value="24",
+            subtitle="+3 ce mois",
+            icon=Icons.PEOPLE,
+            bgcolor="#F1FAF2",
+            icon_bgcolor="#8BE99B",
+            subtitle_color=Colors.GREEN,
+        ),
+
+        stat_card(
+            title="Devis en cours",
+            value="8",
+            subtitle="+2 ce mois",
+            icon=Icons.ASSIGNMENT_OUTLINED,
+            bgcolor="#F1F7FF",
+            icon_bgcolor="#8FC3FF",
+            subtitle_color=Colors.BLUE,
+        ),
+
+        stat_card(
+            title="Projets en cours",
+            value="5",
+            subtitle="+1 ce mois",
+            icon=Icons.WORK_OUTLINE,
+            bgcolor="#FFF9E9",
+            icon_bgcolor="#FFD85C",
+            subtitle_color="#C38A00",
+        ),
+
+        stat_card(
+            title="Chiffre d'affaires",
+            value="12 450 €",
+            subtitle="+15% ce mois",
+            icon=Icons.EURO,
+            bgcolor="#FBF2FF",
+            icon_bgcolor="#C272F3",
+            subtitle_color=Colors.PURPLE,
+        ),
+    ],
+)
+  return Container(
+    expand=True,
+    bgcolor= Colors.WHITE,
+    padding= 20,
+    content=Column(
+    controls=[
+       Row(
+         alignment=MainAxisAlignment.SPACE_BETWEEN,
+         vertical_alignment= CrossAxisAlignment.CENTER,
+         controls=[
+           Container(
+             content=Column(
+               controls=[
+                 Text("Bonjour John", size= 24, color= Colors.BLACK, weight= FontWeight.BOLD),
+                  Text("Voici un apperçu de votre activité aujourd'hui", color=Colors.BLACK)
+                 ],
+               ),
+             ),
+            Column(
+              controls=[
+                Row(
+                  controls=[
+                    Icon(icon=Icons.LIGHT_MODE, color= Colors.YELLOW_500, size=20,
+                    ),
+                    Text("24°"),
+                    ],
+                  ),
+                  Text("Paris"),
+                ],
+              ),
+           ],
+         ),
+         stats,
+      ]
+    )
+    )
+  
